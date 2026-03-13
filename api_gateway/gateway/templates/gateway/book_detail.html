@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ book.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede3;
+      --panel: #fffdf8;
+      --line: #dfceb9;
+      --ink: #212121;
+      --muted: #646464;
+      --accent: #df5128;
+      --accent2: #0f8f7c;
+      --shadow: 0 14px 34px rgba(24, 19, 13, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, #ffe1c4 0, transparent 34%),
+        radial-gradient(circle at 92% 90%, #cfeee5 0, transparent 37%),
+        linear-gradient(155deg, #f4ede4, #eef5ee);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 34px 18px 52px;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      animation: rise 0.5s ease;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Newsreader", serif;
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height: 0.95;
+    }
+
+    .author {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .back {
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent), #ff8a4f);
+      border-radius: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .card small {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+
+    .card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .item {
+      border-top: 1px dashed #e4d4c1;
+      padding: 10px 0;
+    }
+
+    .item:first-child { border-top: 0; padding-top: 0; }
+
+    .item p { margin: 6px 0 0; color: var(--muted); }
+
+    .score {
+      color: var(--accent2);
+      font-weight: 800;
+    }
+
+    @media (max-width: 950px) {
+      .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .cols { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .head { flex-direction: column; }
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="head">
+      <div>
+        <h1>{{ book.title }}</h1>
+        <p class="author">by {{ book.author }}</p>
+      </div>
+      <a class="back" href="/">Back Dashboard</a>
+    </section>
+
+    <section class="stats">
+      <article class="card">
+        <small>Final Price</small>
+        <strong>${{ price.final_price }}</strong>
+      </article>
+      <article class="card">
+        <small>Rating</small>
+        <strong>{{ rating.average_rating }}/5</strong>
+      </article>
+      <article class="card">
+        <small>Total Reviews</small>
+        <strong>{{ rating.total_reviews }}</strong>
+      </article>
+      <article class="card">
+        <small>Stock</small>
+        <strong>{{ inventory.stock }}</strong>
+      </article>
+    </section>
+
+    <section class="cols">
+      <article class="panel">
+        <h3>Reviews</h3>
+        {% for r in reviews %}
+        <div class="item">
+          <strong>{{ r.user }}</strong> <span class="score">★ {{ r.rating }}</span>
+          <p>{{ r.comment }}</p>
+        </div>
+        {% empty %}
+        <p>No reviews available.</p>
+        {% endfor %}
+      </article>
+
+      <aside class="panel">
+        <h3>Recommendations</h3>
+        {% for rec in recommendations %}
+        <div class="item">
+          <strong>User {{ rec.user_id }}</strong>
+          <p>Score: <span class="score">{{ rec.score }}</span></p>
+        </div>
+        {% empty %}
+        <p>No recommendations available.</p>
+        {% endfor %}
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ book.title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+	:root {
+		--bg: #f3ece2;
+		--panel: #fffdf7;
+		--line: #e0cfbe;
+		--ink: #212121;
+		--muted: #636363;
+		--accent: #da4f27;
+		--accent-2: #0d8c78;
+		--shadow: 0 14px 38px rgba(28, 23, 18, 0.12);
+	}
+
+	* { box-sizing: border-box; }
+
+	body {
+		margin: 0;
+		background:
+			radial-gradient(circle at 15% 0%, #fde1c8 0, transparent 36%),
+			radial-gradient(circle at 90% 100%, #c9ecdf 0, transparent 32%),
+			linear-gradient(160deg, #f4ede4, #f0f7f2);
+		color: var(--ink);
+		font-family: "Bricolage Grotesque", sans-serif;
+		min-height: 100vh;
+	}
+
+	.wrap {
+		max-width: 1150px;
+		margin: 0 auto;
+		padding: 34px 20px 50px;
+	}
+
+	.top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		margin-bottom: 22px;
+		animation: fadeUp 0.5s ease;
+	}
+
+	.title {
+		margin: 0;
+		font-family: "Newsreader", serif;
+		font-size: clamp(36px, 5vw, 60px);
+		line-height: 0.95;
+	}
+
+	.meta {
+		color: var(--muted);
+		margin: 8px 0 0;
+	}
+
+	.back {
+		text-decoration: none;
+		color: #fff;
+		background: linear-gradient(90deg, var(--accent), #ff8a4e);
+		font-weight: 700;
+		border-radius: 12px;
+		padding: 10px 14px;
+		white-space: nowrap;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(140px, 1fr));
+		gap: 14px;
+		margin-bottom: 16px;
+	}
+
+	.chip {
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		padding: 14px;
+		box-shadow: var(--shadow);
+		transform: translateY(12px);
+		opacity: 0;
+		animation: cardIn 0.45s ease forwards;
+	}
+
+	.chip:nth-child(2) { animation-delay: 0.06s; }
+	.chip:nth-child(3) { animation-delay: 0.12s; }
+	.chip:nth-child(4) { animation-delay: 0.18s; }
+
+	.chip small {
+		display: block;
+		color: var(--muted);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.chip strong {
+		display: block;
+		margin-top: 5px;
+		font-size: 24px;
+		color: var(--accent);
+	}
+
+	.sections {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: 14px;
+	}
+
+	.panel {
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		padding: 16px;
+		box-shadow: var(--shadow);
+		animation: fadeUp 0.5s ease;
+	}
+
+	.panel h3 {
+		margin: 0 0 12px;
+		font-size: 20px;
+	}
+
+	.review {
+		border-top: 1px dashed #d9c8b5;
+		padding: 12px 0;
+	}
+
+	.review:first-of-type { border-top: 0; padding-top: 0; }
+
+	.review strong { font-size: 15px; }
+	.review span { color: var(--accent-2); font-weight: 700; }
+	.review p { margin: 6px 0 0; color: var(--muted); }
+
+	.recom {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-top: 1px dashed #d9c8b5;
+		padding: 10px 0;
+	}
+
+	.recom:first-of-type { border-top: 0; padding-top: 0; }
+
+	@media (max-width: 960px) {
+		.stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+		.sections { grid-template-columns: 1fr; }
+	}
+
+	@media (max-width: 580px) {
+		.top { flex-direction: column; }
+		.stats { grid-template-columns: 1fr; }
+	}
+
+	@keyframes fadeUp {
+		from { opacity: 0; transform: translateY(16px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	@keyframes cardIn {
+		to { opacity: 1; transform: translateY(0); }
+	}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+	<header class="top">
+		<div>
+			<h1 class="title">{{ book.title }}</h1>
+			<p class="meta">by {{ book.author }}</p>
+		</div>
+		<a href="/" class="back">Back to Library</a>
+	</header>
+
+	<section class="stats">
+		<article class="chip">
+			<small>Final Price</small>
+			<strong>${{ price.final_price }}</strong>
+		</article>
+		<article class="chip">
+			<small>Average Rating</small>
+			<strong>{{ rating.average_rating }}/5</strong>
+		</article>
+		<article class="chip">
+			<small>In Stock</small>
+			<strong>{{ inventory.stock }}</strong>
+		</article>
+		<article class="chip">
+			<small>Reviews</small>
+			<strong>{{ reviews|length }}</strong>
+		</article>
+	</section>
+
+	<section class="sections">
+		<article class="panel">
+			<h3>Reader Reviews</h3>
+			{% for r in reviews %}
+			<div class="review">
+				<strong>{{ r.user }}</strong> <span>★ {{ r.rating }}</span>
+				<p>{{ r.comment }}</p>
+			</div>
+			{% empty %}
+			<p>No reviews yet.</p>
+			{% endfor %}
+		</article>
+
+		<aside class="panel">
+			<h3>Recommendations</h3>
+			{% for item in recommendations %}
+			<div class="recom">
+				<span>User {{ item.user_id }}</span>
+				<strong>{{ item.score }}</strong>
+			</div>
+			{% empty %}
+			<p>No recommendations.</p>
+			{% endfor %}
+		</aside>
+	</section>
+</main>
+</body>
+
+</html>

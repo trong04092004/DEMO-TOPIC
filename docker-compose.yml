@@ -1,0 +1,261 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: book_service_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - mysql-db
+
+  client:
+    build: ./client
+    container_name: client
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      API_GATEWAY_URL: "http://api-gateway:8000"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "client_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "3000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      api_gateway:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - client-app
+
+  api_gateway:
+    build: ./api_gateway
+    container_name: api_gateway
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      BOOK_SERVICE_URL: "http://book-service:8000"
+      INVENTORY_SERVICE_URL: "http://inventory-service:8000"
+      RECOMMEND_SERVICE_URL: "http://recommendation-service:8000"
+      REVIEW_SERVICE_URL: "http://review-service:8000"
+      PRICING_SERVICE_URL: "http://pricing-service:8000"
+      RATING_SERVICE_URL: "http://rating-service:8000"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "api_gateway_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      book_service:
+        condition: service_started
+      inventory_service:
+        condition: service_started
+      recommendation_service:
+        condition: service_started
+      review_service:
+        condition: service_started
+      pricing_service:
+        condition: service_started
+      rating_service:
+        condition: service_started
+      user_service:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - api-gateway
+
+  book_service:
+    build: ./book_service
+    container_name: book_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "book_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8001:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - book-service
+
+  inventory_service:
+    build: ./inventory_service
+    container_name: inventory_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "inventory_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8002:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - inventory-service
+
+  recommendation_service:
+    build: ./recommendation_service
+    container_name: recommendation_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "recommendation_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8003:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - recommendation-service
+
+  review_service:
+    build: ./review_service
+    container_name: review_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "review_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8004:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - review-service
+
+  pricing_service:
+    build: ./pricing_service
+    container_name: pricing_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "pricing_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8005:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - pricing-service
+
+  rating_service:
+    build: ./rating_service
+    container_name: rating_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "rating_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8006:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - rating-service
+
+  user_service:
+    build: ./user_service
+    container_name: user_service
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: "django.db.backends.mysql"
+      DB_NAME: "user_service_db"
+      DB_USER: "app_user"
+      DB_PASSWORD: "app_password"
+      DB_HOST: "mysql"
+      DB_PORT: "3306"
+    ports:
+      - "8007:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      bookstore_network:
+        aliases:
+          - user-service
+
+networks:
+  bookstore_network:
+    driver: bridge
+
+volumes:
+  mysql_data:

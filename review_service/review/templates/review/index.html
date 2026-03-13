@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+	:root {
+		--bg: #f2ece1;
+		--card: #fffdf8;
+		--line: #dfceb9;
+		--ink: #222;
+		--muted: #666;
+		--accent: #de5429;
+	}
+
+	body {
+		margin: 0;
+		font-family: "Bricolage Grotesque", sans-serif;
+		color: var(--ink);
+		background:
+			radial-gradient(circle at 8% 8%, #ffe0c4 0, transparent 32%),
+			radial-gradient(circle at 90% 88%, #cbede4 0, transparent 38%),
+			linear-gradient(155deg, var(--bg), #eef5ee);
+		min-height: 100vh;
+	}
+
+	.wrap { max-width: 1080px; margin: 0 auto; padding: 34px 16px 40px; }
+
+	.hero {
+		border: 1px solid var(--line);
+		border-radius: 22px;
+		padding: 22px;
+		background: rgba(255, 253, 247, 0.9);
+		box-shadow: 0 14px 34px rgba(29, 21, 13, 0.12);
+	}
+
+	h1 {
+		margin: 0;
+		font-family: "Newsreader", serif;
+		font-size: clamp(34px, 4.5vw, 54px);
+		line-height: 0.95;
+	}
+
+	.sub { margin: 10px 0 0; color: var(--muted); }
+
+	.table-card {
+		margin-top: 14px;
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		overflow: auto;
+		background: var(--card);
+		box-shadow: 0 14px 34px rgba(29, 21, 13, 0.12);
+	}
+
+	table { width: 100%; border-collapse: collapse; }
+	th, td { text-align: left; padding: 12px; border-bottom: 1px solid #f0dfcc; }
+	th {
+		background: #faefe3;
+		color: #6c5a49;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 12px;
+	}
+
+	.pill {
+		display: inline-block;
+		background: #ffe6d7;
+		color: var(--accent);
+		font-weight: 800;
+		border-radius: 999px;
+		padding: 4px 10px;
+		font-size: 12px;
+	}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+	<section class="hero">
+		<h1>Review Service</h1>
+		<p class="sub">Stores user feedback and comments for each book.</p>
+	</section>
+
+	<section class="table-card">
+		<table>
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Book ID</th>
+					<th>User</th>
+					<th>Rating</th>
+					<th>Comment</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for r in reviews %}
+				<tr>
+					<td>{{ r.id }}</td>
+					<td>{{ r.book_id }}</td>
+					<td>{{ r.user_name }}</td>
+					<td><span class="pill">{{ r.rating }}</span></td>
+					<td>{{ r.comment }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</section>
+</main>
+</body>
+</html>

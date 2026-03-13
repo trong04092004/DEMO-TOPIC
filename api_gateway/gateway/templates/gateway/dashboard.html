@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microservices Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+	:root {
+		--bg: #f3ede4;
+		--ink: #1f1f1f;
+		--muted: #646464;
+		--card: rgba(255, 252, 246, 0.9);
+		--line: #e1d2be;
+		--ok: #1d9c77;
+		--down: #d44837;
+		--brand: #e45a2f;
+		--shadow: 0 14px 36px rgba(33, 24, 14, 0.12);
+	}
+
+	* { box-sizing: border-box; }
+
+	body {
+		margin: 0;
+		font-family: "Bricolage Grotesque", sans-serif;
+		color: var(--ink);
+		background:
+			radial-gradient(circle at 10% 10%, #ffe3c9, transparent 34%),
+			radial-gradient(circle at 85% 80%, #cdeee4, transparent 38%),
+			linear-gradient(155deg, var(--bg), #eef4ee);
+		min-height: 100vh;
+	}
+
+	.shell {
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 36px 18px 40px;
+	}
+
+	.hero {
+		border: 1px solid var(--line);
+		border-radius: 24px;
+		padding: 24px;
+		box-shadow: var(--shadow);
+		background: var(--card);
+		animation: rise 0.5s ease;
+	}
+
+	.hero p {
+		margin: 0;
+		color: var(--muted);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	.hero h1 {
+		margin: 10px 0 0;
+		font-family: "Newsreader", serif;
+		font-size: clamp(32px, 4.8vw, 56px);
+		line-height: 0.95;
+	}
+
+	.table-wrap {
+		margin-top: 18px;
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		overflow: hidden;
+		box-shadow: var(--shadow);
+		background: #fffdf9;
+		animation: rise 0.55s ease;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	th, td {
+		text-align: left;
+		padding: 14px;
+		border-bottom: 1px solid #efdfca;
+		font-size: 14px;
+	}
+
+	th {
+		background: linear-gradient(90deg, #fdf1e4, #f5faef);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #6a5a49;
+	}
+
+	tr:hover td { background: #fff6ea; }
+
+	a { color: #0f8f7b; font-weight: 700; text-decoration: none; }
+
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 999px;
+		padding: 6px 11px;
+		color: #fff;
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.03em;
+	}
+
+	.ok { background: var(--ok); }
+	.down { background: var(--down); }
+
+	@media (max-width: 760px) {
+		th, td { padding: 10px; font-size: 13px; }
+		.hero { padding: 18px; }
+	}
+
+	@keyframes rise {
+		from { opacity: 0; transform: translateY(12px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+</style>
+</head>
+
+<body>
+<main class="shell">
+	<header class="hero">
+		<p>System Overview</p>
+		<h1>Bookstore Microservices Dashboard</h1>
+	</header>
+
+	<section class="table-wrap">
+		<table>
+			<thead>
+				<tr>
+					<th>Service</th>
+					<th>Endpoint</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for service in services %}
+				<tr>
+					<td>{{ service.name }}</td>
+					<td><a href="{{ service.url }}" target="_blank">{{ service.url }}</a></td>
+					<td>
+						{% if service.status == "Running" %}
+						<span class="badge ok">Running</span>
+						{% else %}
+						<span class="badge down">Down</span>
+						{% endif %}
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</section>
+
+	<section class="table-wrap" style="margin-top:14px;">
+		<table>
+			<thead>
+				<tr>
+					<th>Demo Route</th>
+					<th>Purpose</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><a href="/api/book/1/fast/" target="_blank">/api/book/1/fast/</a></td>
+					<td>Fast aggregation mode (book + pricing + rating)</td>
+				</tr>
+				<tr>
+					<td><a href="/api/book/1/full/" target="_blank">/api/book/1/full/</a></td>
+					<td>Full aggregation mode with fallback and degraded flag</td>
+				</tr>
+				<tr>
+					<td><a href="/api/books/" target="_blank">/api/books/</a></td>
+					<td>Cached list endpoint with X-Cache header</td>
+				</tr>
+				<tr>
+					<td><a href="/api/gateway/anti-patterns/" target="_blank">/api/gateway/anti-patterns/</a></td>
+					<td>Gateway anti-patterns and mitigation cheatsheet</td>
+				</tr>
+				<tr>
+					<td><a href="/api/gateway/circuit-breakers/" target="_blank">/api/gateway/circuit-breakers/</a></td>
+					<td>Live circuit breaker state per downstream service</td>
+				</tr>
+			</tbody>
+		</table>
+	</section>
+</main>
+</body>
+
+</html>

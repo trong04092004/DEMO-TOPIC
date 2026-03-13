@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+   :root {
+      --bg: #f5efe6;
+      --bg-accent: #d8efe3;
+      --ink: #222222;
+      --muted: #5f5f5f;
+      --card: #fffdf8;
+      --line: #dfd1c0;
+      --brand: #ea5b2a;
+      --brand-2: #0f8f7b;
+      --shadow: 0 14px 40px rgba(30, 24, 18, 0.12);
+   }
+
+   * { box-sizing: border-box; }
+
+   body {
+      margin: 0;
+      color: var(--ink);
+      background:
+         radial-gradient(circle at 10% 10%, #ffe0bf 0, transparent 35%),
+         radial-gradient(circle at 90% 90%, #c8eee3 0, transparent 38%),
+         linear-gradient(150deg, var(--bg), #f8f4ea 55%, var(--bg-accent));
+      font-family: "Bricolage Grotesque", sans-serif;
+      min-height: 100vh;
+   }
+
+   .shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+   }
+
+   .hero {
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(5px);
+      animation: rise 0.55s ease;
+   }
+
+   .eyebrow {
+      margin: 0;
+      color: var(--brand-2);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+   }
+
+   h1 {
+      margin: 10px 0 8px;
+      font-family: "Newsreader", serif;
+      font-size: clamp(32px, 4.6vw, 56px);
+      line-height: 0.95;
+   }
+
+   .sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+   }
+
+   .grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+   }
+
+   .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(12px);
+      opacity: 0;
+      animation: cardIn 0.45s ease forwards;
+   }
+
+   .card:nth-child(2) { animation-delay: 0.06s; }
+   .card:nth-child(3) { animation-delay: 0.12s; }
+   .card:nth-child(4) { animation-delay: 0.18s; }
+   .card:nth-child(5) { animation-delay: 0.24s; }
+
+   .title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+   }
+
+   .author {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+   }
+
+   .price {
+      margin-top: auto;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--brand);
+   }
+
+   .btn-link {
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, var(--brand), #ff874d);
+      border-radius: 12px;
+      padding: 11px 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 22px rgba(234, 91, 42, 0.26);
+   }
+
+   .btn-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(234, 91, 42, 0.34);
+   }
+
+   @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+   }
+
+   @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+   }
+</style>
+</head>
+
+<body>
+<main class="shell">
+   <section class="hero">
+      <p class="eyebrow">Curated Library</p>
+      <h1>Find your next favorite technical book</h1>
+      <p class="sub">A curated catalog powered by your microservices stack. Explore titles, compare pricing, and jump into detailed intelligence for each book.</p>
+   </section>
+
+   <section class="grid">
+      {% for book in books %}
+      <article class="card">
+         <h2 class="title">{{ book.title }}</h2>
+         <p class="author">by {{ book.author }}</p>
+         <p class="price">${{ book.price }}</p>
+         <a href="/book/{{ book.id }}/" class="btn-link">Open Detail</a>
+      </article>
+      {% endfor %}
+   </section>
+</main>
+</body>
+
+</html>

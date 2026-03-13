@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS api_gateway_db;
+CREATE DATABASE IF NOT EXISTS book_service_db;
+CREATE DATABASE IF NOT EXISTS inventory_service_db;
+CREATE DATABASE IF NOT EXISTS recommendation_service_db;
+CREATE DATABASE IF NOT EXISTS review_service_db;
+CREATE DATABASE IF NOT EXISTS pricing_service_db;
+CREATE DATABASE IF NOT EXISTS rating_service_db;
+CREATE DATABASE IF NOT EXISTS user_service_db;
+CREATE DATABASE IF NOT EXISTS client_db;
+
+GRANT ALL PRIVILEGES ON api_gateway_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON book_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON inventory_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON recommendation_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON review_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON pricing_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON rating_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON user_service_db.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON client_db.* TO 'app_user'@'%';
+FLUSH PRIVILEGES;

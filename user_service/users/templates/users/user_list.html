@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+	body {
+		margin: 0;
+		background: linear-gradient(150deg, #f3ede3, #eef6ee);
+		color: #222;
+		font-family: "Bricolage Grotesque", sans-serif;
+		min-height: 100vh;
+	}
+
+	.wrap { max-width: 960px; margin: 0 auto; padding: 34px 16px; }
+
+	.top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	h2 { margin: 0; font-size: 34px; }
+
+	.btn {
+		text-decoration: none;
+		color: #fff;
+		background: linear-gradient(90deg, #0f8f7b, #30a18f);
+		font-weight: 700;
+		border-radius: 12px;
+		padding: 10px 14px;
+	}
+
+	.table-card {
+		margin-top: 14px;
+		background: #fffdf8;
+		border: 1px solid #dfceb9;
+		border-radius: 16px;
+		overflow: auto;
+		box-shadow: 0 14px 34px rgba(27, 20, 13, 0.12);
+	}
+
+	table { width: 100%; border-collapse: collapse; }
+	th, td { padding: 12px; text-align: left; border-bottom: 1px solid #f0dfcc; }
+	th { background: #f9efe1; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+</style>
+</head>
+
+<body>
+<main class="wrap">
+	<div class="top">
+		<h2>User List</h2>
+		<a href="/users/create/" class="btn">Create User</a>
+	</div>
+
+	<section class="table-card">
+		<table>
+			<tr>
+				<th>ID</th>
+				<th>Username</th>
+				<th>Email</th>
+			</tr>
+			{% for user in users %}
+			<tr>
+				<td>{{ user.id }}</td>
+				<td>{{ user.username }}</td>
+				<td>{{ user.email }}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</section>
+</main>
+</body>
+</html>
